@@ -11,7 +11,9 @@
     "dev:designs": "npm run dev",
     "build:preview": "PUBLIC_STAGE=preview npm run build",
     "monthly": "node scripts/monthly.mjs",
-    "edge": "wrangler pages dev dist --port 4323 --ip 127.0.0.1 --compatibility-date=2026-12-01 --d1 REFERRALS"
+    "edge": "wrangler pages dev dist --port 4323 --ip 127.0.0.1 --compatibility-date=2026-12-01 --d1 REFERRALS",
+    "check": "npm run build && node scripts/check.mjs && node scripts/edge-test.mjs",
+    "check:preview": "PUBLIC_STAGE=preview npm run check"
   },
   "engines": {
     "node": ">=24.12.0"

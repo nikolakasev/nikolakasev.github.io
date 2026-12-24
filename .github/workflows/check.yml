@@ -1,0 +1,38 @@
+name: Website
+on:
+  pull_request:
+  push:
+    branches: [master, feat/seo-geo]
+  merge_group:
+permissions:
+  contents: read
+env:
+  ASTRO_TELEMETRY_DISABLED: "1"
+  WRANGLER_SEND_METRICS: "false"
+jobs:
+  checks:
+    name: SEO and static HTML
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check:preview
+      - run: npm run check
+      - name: Test production analytics markup with a dummy token
+        run: PUBLIC_CF_BEACON=0123456789abcdef0123456789abcdef npm run check
+      - name: Restore script-free build
+        run: npm run build
+      - name: Lighthouse mobile
+        continue-on-error: true
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4324
+          for route in / /vibe-code-audit/ /over/; do
+            npx --yes lighthouse@13.9.1 "http://127.0.0.1:4324$route" --chrome-flags="--headless --no-sandbox" --output=json --output-path=/tmp/report.json --quiet
+            node -e 'const r=require("/tmp/report.json");for(const [k,v] of Object.entries(r.categories)) console.log((v.score<0.9?"::warning::":"")+r.finalUrl+" "+k+" "+v.score)'
+          done
