@@ -53,3 +53,31 @@ put(
     "  Cache-Control: public, max-age=31536000, immutable",
   ].join("\n"),
 );
+// Only use known routes. Unknown URLs must reach Pages' real 404.
+const routes = Object.keys(pages).filter((p) => p.endsWith("/"));
+const aliases = Object.fromEntries(
+  routes.flatMap((p) => [
+    [p + "index.html", p],
+    ...(p === "/"
+      ? []
+      : [
+          [p.slice(0, -1), p],
+          [p.slice(0, -1) + ".html", p],
+        ]),
+  ]),
+);
+put(
+  "_routes.json",
+  JSON.stringify({
+    version: 1,
+    include: [...routes, ...Object.keys(aliases)],
+    exclude: [],
+  }),
+);
+put(
+  "_worker.js",
+  readFileSync("cloudflare/worker.js", "utf8") +
+    "\nexport default handler(" +
+    JSON.stringify({ origin, routes, aliases }) +
+    ");",
+);

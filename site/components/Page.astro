@@ -17,6 +17,7 @@ const crumbs =
   path === "/" || path === "/404.html"
     ? []
     : ["/", ...(page.article ? ["/articles/"] : []), path];
+const beacon = import.meta.env.PUBLIC_CF_BEACON;
 const preview =
   import.meta.env.DEV || import.meta.env.PUBLIC_STAGE === "preview";
 ---
@@ -56,7 +57,10 @@ const preview =
     {path !== "/404.html" && (
       <script
         type="application/ld+json"
-        set:html={JSON.stringify(graph(path, crumbs)).replaceAll("<", "\u003c")}
+        set:html={JSON.stringify(graph(path, crumbs)).replaceAll(
+          "<",
+          "\\u003c",
+        )}
       />
     )}
   </head>
@@ -106,11 +110,20 @@ const preview =
         <a href={"mailto:" + company.email}>{company.email}</a>
       </div>
       <div class="company">
+        <a href="/over/#statistieken">Webstatistieken</a>
         <span>© 2026 {company.name}</span>
         <a href="/NLdigital-Voorwaarden-NL.pdf">Algemene voorwaarden</a>
         <span>KvK: {company.kvk}</span>
         <span>Btw: {company.vat}</span>
       </div>
     </footer>
+    {!preview && beacon && (
+      <script
+        is:inline
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: beacon })}
+      ></script>
+    )}
   </body>
 </html>
