@@ -26,6 +26,7 @@ jobs:
       - run: npm run check
       - name: Test production analytics markup with a dummy token
         run: PUBLIC_CF_BEACON=0123456789abcdef0123456789abcdef npm run check
+      - run: node scripts/release-test.mjs
   lighthouse:
     name: Lighthouse warnings
     runs-on: ubuntu-latest

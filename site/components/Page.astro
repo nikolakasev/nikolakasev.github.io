@@ -74,11 +74,12 @@ const preview =
         {company.name}
       </a>
       <nav aria-label="Hoofdnavigatie">
-        {[audit.path, "/articles/", "/over/"].map((href) => (
+        {[audit.path, "/articles/"].map((href) => (
           <a href={href} aria-current={path === href ? "page" : undefined}>
             {pages[href].label}
           </a>
         ))}
+        <a href="#contact">Contact</a>
       </nav>
     </header>
     {crumbs.length > 0 && (
@@ -99,7 +100,7 @@ const preview =
     <main id="inhoud" class="wrap">
       <slot />
     </main>
-    <footer>
+    <footer id="contact">
       <div class="wrap contact">
         <div>
           <strong>{company.legalName}</strong> · {company.city},{" "}
