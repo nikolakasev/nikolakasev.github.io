@@ -1,0 +1,109 @@
+---
+import "@fontsource/merriweather/latin-700.css";
+import "@fontsource-variable/dm-sans";
+import "@fontsource/ibm-plex-mono/latin-500.css";
+import "@fontsource/source-serif-4/latin-400.css";
+import sans from "@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url";
+import serif from "@fontsource/source-serif-4/files/source-serif-4-latin-400-normal.woff2?url";
+import "../../src/site.css";
+import "../../src/layouts.css";
+import "../public.css";
+import { pages, origin, company, audit } from "../../site.config";
+const path = Astro.props.path ?? Astro.url.pathname;
+const page = pages[path];
+const url = origin + path;
+const crumbs =
+  path === "/" || path === "/404.html"
+    ? []
+    : ["/", ...(page.article ? ["/articles/"] : []), path];
+const preview =
+  import.meta.env.DEV || import.meta.env.PUBLIC_STAGE === "preview";
+---
+
+<!doctype html>
+<html lang="nl-NL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{page.title}</title>
+    <meta name="description" content={page.description} />
+    {(!page.index || preview) && <meta name="robots" content="noindex" />}
+    {path !== "/404.html" && <link rel="canonical" href={url} />}
+    {path === "/" && (
+      <meta name="msvalidate.01" content="1F583BCD39E98633C8217BE48D465E79" />
+    )}
+    <link rel="icon" href={company.logo} />
+    <link
+      rel="preload"
+      href={sans}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href={serif}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:type" content={page.article ? "article" : "website"} />
+    <meta property="og:url" content={url} />
+  </head>
+  <body class:list={["public-site", { v2: path === audit.path }]}>
+    <a href="#inhoud" class="skip">
+      Naar de inhoud
+    </a>
+    <header class="wrap mast">
+      <a class="brand" href="/">
+        <img src={company.logo} width="50" height="50" alt="" />
+        {company.name}
+      </a>
+      <nav aria-label="Hoofdnavigatie">
+        {[audit.path, "/articles/", "/over/"].map((href) => (
+          <a href={href} aria-current={path === href ? "page" : undefined}>
+            {pages[href].label}
+          </a>
+        ))}
+      </nav>
+    </header>
+    {crumbs.length > 0 && (
+      <nav aria-label="Kruimelpad" class="wrap trail">
+        <ol>
+          {crumbs.map((href, i) => (
+            <li>
+              {i === crumbs.length - 1 ? (
+                pages[href].label
+              ) : (
+                <a href={href}>{pages[href].label}</a>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+    <main id="inhoud" class="wrap">
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap contact">
+        <div>
+          <strong>{company.legalName}</strong> · {company.city},{" "}
+          {company.country}
+          <br />
+          Oprichter <a href="/over/">{company.founder}</a>
+        </div>
+        <a href={"mailto:" + company.email}>{company.email}</a>
+      </div>
+      <div class="company">
+        <span>© 2026 {company.name}</span>
+        <a href="/NLdigital-Voorwaarden-NL.pdf">Algemene voorwaarden</a>
+        <span>KvK: {company.kvk}</span>
+        <span>Btw: {company.vat}</span>
+      </div>
+    </footer>
+  </body>
+</html>

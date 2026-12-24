@@ -1,0 +1,40 @@
+---
+import Page from "../../components/Page.astro";
+import { planned, published } from "../../../site.config";
+---
+
+<Page>
+  <section class="prose">
+    <h1>Artikelen over AI-apps</h1>
+    {published.length ? (
+      <ul>
+        {published.map((a) => (
+          <li>
+            <a href={"/articles/" + a.slug + "/"}>{a.title}</a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <>
+        <p>
+          De eerste artikelen zijn in voorbereiding. Hier lees je straks hoe je
+          de veiligheid van je app beoordeelt en wat je nodig hebt om hem online
+          te zetten.
+        </p>
+        <h2>Op de planning</h2>
+        <ul>
+          {planned.map((t) => (
+            <li>{t}</li>
+          ))}
+        </ul>
+      </>
+    )}
+    <p>
+      Wil je je app nu laten beoordelen? Bekijk{" "}
+      <a href="/vibe-code-audit/">
+        wat Nikola tijdens de Vibe code audit controleert
+      </a>
+      .
+    </p>
+  </section>
+</Page>

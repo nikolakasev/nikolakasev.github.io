@@ -1,0 +1,19 @@
+---
+import { audit, company } from "../../site.config";
+---
+
+<div class="book">
+  <a
+    class="primary"
+    href={
+      "mailto:" +
+      company.email +
+      "?subject=Vraag%20over%20de%20Vibe%20code%20audit"
+    }
+  >
+    Mail Nikola <span aria-hidden="true">→</span>
+  </a>
+  <strong>
+    €{audit.price} <small>excl. btw</small>
+  </strong>
+</div>

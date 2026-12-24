@@ -12,3 +12,8 @@ dist/
 .astro/
 .playwright-cli/
 output/playwright/
+.wrangler/
+.dev.vars*
+.env*
+.lighthouseci/
+geo/results/

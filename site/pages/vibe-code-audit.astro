@@ -1,0 +1,203 @@
+---
+import Page from "../components/Page.astro";
+import Enquiry from "../components/Enquiry.astro";
+import AuditIcon from "../../src/components/AuditIcon.astro";
+import { questions } from "../../src/content";
+import { audit, published, company } from "../../site.config";
+const topics = [
+  [
+    "Inloggegevens",
+    "Kan een buitenstaander met je wachtwoord namens jou facturen versturen? We controleren waar je app wachtwoorden en API-sleutels bewaart en wie erbij kan.",
+  ],
+  [
+    "Datalekken",
+    "Kan een klant de gegevens van een andere klant zien? We controleren of je app bij elk verzoek nagaat welke gegevens die klant mag inzien.",
+  ],
+  [
+    "Architectuur",
+    "Kan een klant op het scherm een andere prijs zien dan op de offerte? We controleren of je app voor beide bedragen dezelfde berekening gebruikt.",
+  ],
+];
+---
+
+<Page>
+  <section class="columns">
+    <h1>
+      {audit.name}
+      <span>.</span>
+    </h1>
+    <div class="audit-intro">
+      <p>
+        Je hebt zelf een app of dashboard gebouwd met AI. Hoe weet je of de
+        opzet deugt?
+      </p>
+      <p>
+        <a href="/over/">{company.founder}</a> beoordeelt één werkproces in{" "}
+        {audit.minutes} minuten. Je krijgt binnen {audit.delivery} een
+        schriftelijk actieplan.
+      </p>
+    </div>
+    <div class="topics">
+      {topics.map(([title, text], i) => (
+        <article>
+          <div class="icon-slot">
+            <AuditIcon topic={i} style="C" />
+          </div>
+          <h2>{title}</h2>
+          <p>{text}</p>
+        </article>
+      ))}
+    </div>
+    <div class="offerline">
+      <a href="#hosting">Al online? Bekijk de extra controles ↓</a>
+      <Enquiry />
+    </div>
+  </section>
+  <blockquote class="quote customer-quote">
+    “Ik weet niet in hoeverre zo’n dashboardje beveiligd is.”
+  </blockquote>
+  <div class="reading">
+    <div class="sections">
+      <section class="split review" id="controle">
+        <div>
+          <div class="label kicker">De audit</div>
+          <h2>Wat controleren we?</h2>
+          <p>
+            Je laat één werkproces zien dat je met AI hebt gebouwd. We
+            beoordelen de beveiliging en de technische opbouw aan de hand van
+            drie vragen.
+          </p>
+        </div>
+        <div>
+          <h3>Wie kan je dashboard aanpassen?</h3>
+          <p>
+            Je wilt dat een collega de planning kan aanpassen. Mag die ook
+            gegevens exporteren? We controleren de rechten per account en
+            bekijken wie wachtwoorden en API-sleutels kan lezen.
+          </p>
+          <h3>Welke persoonsgegevens kan AI lezen?</h3>
+          <p>
+            Je wilt facturen uit één map verwerken. Kan Claude ook bij je andere
+            mailboxen? We bekijken welke persoonsgegevens de koppeling kan
+            lezen, welke ze doorstuurt en waar kopieën achterblijven.
+          </p>
+          <h3>Is de app technisch goed opgebouwd?</h3>
+          <p>
+            We beoordelen de architectuur van je app. Zijn de berekeningen, de
+            opslag en het scherm van elkaar gescheiden? We kijken of je één
+            onderdeel kunt aanpassen en testen zonder de rest van de app te
+            verstoren.
+          </p>
+        </div>
+      </section>
+      <section class="split review" id="hosting">
+        <div>
+          <div class="label kicker">Voor gehoste toepassingen</div>
+          <h2>Draait je automatisering al op een server?</h2>
+          <p>
+            Dan beoordelen we ook welke bedreigingen er zijn en controleren we
+            de relevante broncode van je werkproces. Dit geldt ook als je een
+            clouddienst gebruikt.
+          </p>
+        </div>
+        <div>
+          <h3>Dreigingsanalyse</h3>
+          <p>
+            Wie kan je toepassing bereiken? Welke bedrijfsgegevens,
+            klantgegevens en inloggegevens kunnen daarbij in verkeerde handen
+            vallen? We beoordelen hoe waarschijnlijk dat is en wat de gevolgen
+            voor je bedrijf zijn.
+          </p>
+          <h3>Secure code review</h3>
+          <p>
+            We controleren de code die toegang regelt en gegevens verwerkt op
+            kwetsbaarheden. We kijken bijvoorbeeld of een klant alleen zijn
+            eigen facturen kan openen en of wachtwoorden of API-sleutels in
+            logbestanden kunnen belanden.
+          </p>
+          <p>
+            Je actieplan vermeldt per bevinding welke gegevens risico lopen, wat
+            je als eerste kunt herstellen en welke onderdelen verder onderzoek
+            vragen.
+          </p>
+        </div>
+      </section>
+
+      <section class="split scope" id="werkwijze">
+        <div>
+          <div class="label kicker">De werkwijze</div>
+          <h2>Wat krijg je voor €{audit.price}?</h2>
+          <p>
+            Je krijgt een overzicht van de risico’s en een lijst met
+            verbeteringen in volgorde van prioriteit. We vermelden ook wat we
+            tijdens het gesprek niet konden controleren.
+          </p>
+          <Enquiry />
+        </div>
+        <ol>
+          <li>
+            <h3>Kies één proces</h3>
+            <p>
+              Mail Nikola welk proces je wilt laten beoordelen. Je betaalt
+              voordat je een tijdstip kiest. Neem een voorbeeld mee met fictieve
+              gegevens. Houd wachtwoorden en API-sleutels verborgen.
+            </p>
+          </li>
+          <li>
+            <h3>Deel {audit.minutes} minuten je scherm</h3>
+            <p>
+              Je laat de instellingen en koppelingen zien. We bespreken waar
+              gegevens terechtkomen en hoe je fouten herkent. Draait je
+              automatisering al op een server? Zorg dan dat je ook de relevante
+              broncode kunt laten zien.
+            </p>
+          </li>
+          <li>
+            <h3>Ontvang je actieplan</h3>
+            <p>
+              Binnen {audit.delivery} lees je wat werkt en wat je als eerste
+              kunt verbeteren. De audit bevat geen reparaties. Je ziet wat je
+              zelf kunt doen. Voor uitvoering door AlgoHusky kun je apart een
+              offerte aanvragen.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="split faq" id="vragen">
+        <h2>Veelgestelde vragen</h2>
+        <div>
+          {questions.map(([question, answer]) => (
+            <details>
+              <summary>{question}</summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+      {published.length > 0 && (
+        <section class="split">
+          <h2>Verder lezen</h2>
+          <ul>
+            {published.map((a) => (
+              <li>
+                <a href={"/articles/" + a.slug + "/"}>{a.title}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  </div>
+  <section class="end">
+    <div>
+      <h2>Wil je je app laten controleren?</h2>
+      <p>
+        Mail een korte beschrijving naar{" "}
+        <a href={"mailto:" + company.email}>{company.email}</a>. Stuur geen
+        wachtwoorden of klantgegevens mee.
+      </p>
+    </div>
+    <Enquiry />
+  </section>
+</Page>

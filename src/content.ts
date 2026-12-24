@@ -1,4 +1,5 @@
-export const price = 495;
+import { audit } from "../site.config";
+export const price = audit.price;
 export const editions = [
   {
     name: "Wachtwoorden",
@@ -110,7 +111,7 @@ export const questions = [
   ],
   [
     "Wat kost de audit?",
-    "Je betaalt eenmalig €495 excl. btw voor één werkproces. Je krijgt binnen drie werkdagen een schriftelijk actieplan. Aanpassingen aan je automatisering vallen buiten deze prijs.",
+    `Je betaalt eenmalig €${audit.price} excl. btw voor één werkproces. Je krijgt binnen ${audit.delivery} een schriftelijk actieplan. Aanpassingen aan je automatisering vallen buiten deze prijs.`,
   ],
   [
     "Kan ik de verbeteringen zelf uitvoeren?",
