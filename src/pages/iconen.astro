@@ -1,0 +1,97 @@
+---
+import Layout from "../components/Layout.astro";
+import AuditIcon, { styles } from "../components/AuditIcon.astro";
+import "../layouts.css";
+const titles = ["Inloggegevens", "Datalekken", "Architectuur"];
+const labels = ["Illustratie", "Tweekleurig", "Contour", "Silhouet"];
+---
+
+<Layout title="Vibe code audit · Iconen">
+  <main class="wrap icon-board">
+    <div class="galleryHead">
+      <h1>
+        Iconen<span>.</span>
+      </h1>
+      <a href="/2/">Naar de audit →</a>
+    </div>
+    <div class="row heading">
+      <span class="label">Stijl</span>
+      {titles.map((t) => (
+        <strong>{t}</strong>
+      ))}
+    </div>
+    {styles.map((style, i) => (
+      <a class="row sample" href={"/2/?icons=" + style}>
+        <div>
+          <b>{style}</b>
+          <span>{labels[i]} ↗</span>
+        </div>
+        {titles.map((_, topic) => (
+          <AuditIcon topic={topic} style={style} />
+        ))}
+      </a>
+    ))}
+  </main>
+</Layout>
+<style>
+  .icon-board {
+    padding-bottom: 40px;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: center;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+    font-size: clamp(15px, 1.8vw, 25px);
+  }
+  .row > :first-child {
+    text-align: left;
+  }
+  .heading {
+    padding: 18px 0;
+    border-block: 1px solid;
+  }
+  .sample {
+    min-height: clamp(120px, 16vh, 165px);
+  }
+  .sample:hover {
+    background: #f0ede6;
+  }
+  .sample :global(svg) {
+    margin: auto;
+  }
+  .sample b {
+    font: 500 19px var(--mono);
+    color: var(--rust);
+    margin-right: 20px;
+  }
+  .sample span,
+  .galleryHead a {
+    font-size: 17px;
+    font-weight: 650;
+  }
+  @media (max-width: 680px) {
+    .row {
+      grid-template-columns: repeat(3, 1fr);
+      font-size: clamp(11px, 3.2vw, 17px);
+    }
+    .row.heading span {
+      display: none;
+    }
+    .sample > div {
+      grid-column: 1/-1;
+      margin-bottom: 12px;
+    }
+    .sample {
+      padding: 18px 0;
+    }
+    .sample :global(svg) {
+      width: calc(var(--width) * 0.68);
+    }
+    .sample span,
+    .galleryHead a {
+      font-size: 15px;
+    }
+  }
+</style>

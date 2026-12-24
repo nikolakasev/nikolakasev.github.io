@@ -1,0 +1,96 @@
+---
+import Layout from "../components/Layout.astro";
+import AuditIcon from "../components/AuditIcon.astro";
+import { leakIcons } from "../leakIcons";
+import "../layouts.css";
+---
+
+<Layout title="Datalekken · Iconen">
+  <main class="wrap">
+    <div class="galleryHead">
+      <h1>
+        Datalekken<span>.</span>
+      </h1>
+      <a href="/iconen/">Alle stijlen ↗</a>
+    </div>
+    <div class="options">
+      {leakIcons.map(({ name }, i) => (
+        <a href={"/2/?leak=" + (i + 1)}>
+          <div class="label">
+            0{i + 1} <span>↗</span>
+          </div>
+          <AuditIcon style="C" topic={1} leak={i + 1} />
+          <strong>{name}</strong>
+        </a>
+      ))}
+    </div>
+    <p>Kies een icoon om het op de auditpagina te bekijken.</p>
+  </main>
+</Layout>
+<style>
+  .galleryHead a {
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .options {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    border-block: 1px solid;
+  }
+  .options a {
+    padding: 18px 10px;
+    display: grid;
+    grid-template-rows: auto 190px 3em;
+    justify-items: center;
+    text-align: center;
+    align-items: center;
+  }
+  .options a + a {
+    border-left: 1px solid var(--line);
+  }
+  .options a:hover,
+  .options a:focus-visible {
+    background: #f1eee5;
+  }
+  .label {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    font-size: 16px;
+  }
+  .label span {
+    font-size: 23px;
+  }
+  strong {
+    font-size: clamp(16px, 1.55vw, 21px);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  p {
+    font-size: 18px;
+  }
+  @media (max-width: 850px) {
+    .options {
+      grid-template-columns: 1fr 1fr;
+    }
+    .options a {
+      padding: 14px;
+      grid-template-rows: auto 125px 3em;
+    }
+    .options a:nth-child(odd) {
+      border-left: 0;
+    }
+    .options a:last-child {
+      grid-column: 1/-1;
+    }
+    .options a:nth-child(n + 3) {
+      border-top: 1px solid var(--line);
+    }
+    strong {
+      font-size: 16px;
+    }
+    .options :global(svg) {
+      width: 64px;
+    }
+  }
+</style>

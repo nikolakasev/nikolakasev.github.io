@@ -1,0 +1,72 @@
+---
+import "@fontsource/merriweather/latin-700.css";
+import "@fontsource-variable/dm-sans";
+import "@fontsource/ibm-plex-mono/latin-500.css";
+import "@fontsource/source-serif-4/latin-400.css";
+import "../site.css";
+import { price } from "../content";
+const { title, version } = Astro.props;
+const description =
+  "Laat je AI-automatisering beoordelen op wachtwoordbeheer, risico’s op datalekken en architectuur. Deel 90 minuten je scherm en ontvang binnen drie werkdagen een actieplan voor €495 excl. btw.";
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title} | AlgoHusky</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/images/algohusky-logo.svg" />
+    {version && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: "Vibe code audit",
+          description,
+          url,
+          provider: {
+            "@type": "Organization",
+            name: "AlgoHusky",
+            url: Astro.site,
+          },
+          offers: {
+            "@type": "Offer",
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              price,
+              priceCurrency: "EUR",
+              valueAddedTaxIncluded: false,
+            },
+          },
+        })}
+      />
+    )}
+  </head>
+  <body class={version ? "v" + version : "overview"}>
+    <header class="wrap mast">
+      <a class="brand" href="/">
+        <img src="/images/algohusky-logo.svg" alt="" width="50" height="50" />
+        AlgoHusky
+      </a>
+      {version ? (
+        <nav aria-label="Hoofdnavigatie">
+          <a href="#audit">Vibe code audit</a>
+          <span>
+            Artikelen <small>Binnenkort</small>
+          </span>
+        </nav>
+      ) : (
+        <span class="label preview">
+          <i></i> Lokale preview
+        </span>
+      )}
+    </header>
+    <slot />
+  </body>
+</html>

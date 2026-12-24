@@ -1,0 +1,35 @@
+---
+import Icon from "./Icon.astro";
+import type { editions } from "../content";
+const { edition } = Astro.props as { edition: (typeof editions)[number] };
+---
+
+<section id="voorbeeld" class="example split">
+  <div>
+    <div class="label kicker">Voorbeeld</div>
+    <h2>{edition.title}</h2>
+    <p>{edition.story}</p>
+    <p>{edition.result}</p>
+  </div>
+  <figure class="report">
+    <figcaption class="label">
+      <Icon name="file" /> Auditrapport <span>Voorbeeld</span>
+    </figcaption>
+    <h3>Wat heeft prioriteit?</h3>
+    <dl>
+      {[
+        ["Bevinding", edition.finding],
+        ["Risico", edition.risk],
+        ["Eerste actie", edition.action],
+      ].map(([label, detail]) => (
+        <div>
+          <dt>
+            <i></i>
+            {label}
+          </dt>
+          <dd>{detail}</dd>
+        </div>
+      ))}
+    </dl>
+  </figure>
+</section>
