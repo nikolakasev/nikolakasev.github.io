@@ -9,6 +9,7 @@ import "../../src/site.css";
 import "../../src/layouts.css";
 import "../public.css";
 import { pages, origin, company, audit } from "../../site.config";
+import { graph } from "../schema";
 const path = Astro.props.path ?? Astro.url.pathname;
 const page = pages[path];
 const url = origin + path;
@@ -52,6 +53,12 @@ const preview =
     <meta property="og:locale" content="nl_NL" />
     <meta property="og:type" content={page.article ? "article" : "website"} />
     <meta property="og:url" content={url} />
+    {path !== "/404.html" && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(graph(path, crumbs)).replaceAll("<", "\u003c")}
+      />
+    )}
   </head>
   <body class:list={["public-site", { v2: path === audit.path }]}>
     <a href="#inhoud" class="skip">

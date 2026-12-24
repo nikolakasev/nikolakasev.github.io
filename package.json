@@ -5,10 +5,11 @@
   "private": true,
   "scripts": {
     "dev": "astro dev --host 127.0.0.1",
-    "build": "astro build --config astro.public.mjs && node scripts/assets.mjs",
+    "build": "astro build --config astro.public.mjs && node scripts/assets.mjs && node scripts/discovery.mjs",
     "preview": "astro preview --config astro.public.mjs",
     "dev:site": "astro dev --config astro.public.mjs --port 4322 --host 127.0.0.1",
-    "dev:designs": "npm run dev"
+    "dev:designs": "npm run dev",
+    "build:preview": "PUBLIC_STAGE=preview npm run build"
   },
   "engines": {
     "node": ">=24.12.0"
