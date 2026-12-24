@@ -79,6 +79,8 @@ Na publicatie krijgen de audit en het overzicht automatisch links. Elk artikel v
 
 ## Cloudflare klaarzetten
 
+Volg bij de eerste publicatie het [stappenplan voor Cloudflare Pages](cloudflare-deployment.md). Controleer eerst DNSSEC omdat een oud DS-record na de verhuizing de website en e-mail onbereikbaar kan maken.
+
 1. Voeg in [GitHub Actions](https://github.com/nikolakasev/nikolakasev.github.io/settings/secrets/actions) de secrets CLOUDFLARE_ACCOUNT_ID en CLOUDFLARE_API_TOKEN toe. Beperk het token tot Pages bewerken voor het juiste account. Deel geen token in de repository. Zet de Actions-variabele PAGES_PREVIEW op enabled voor de volgende push op feat/seo-geo. Na samenvoegen kun je de workflow Pages ook handmatig met preview starten.
 2. De workflow maakt zo nodig het Direct Upload-project algohusky met productietak master. De voorbeeldtak heet seo-preview. De controle vergelijkt de uitgegeven pages.dev-URL met de lokale build. Controleer op elke voorbeeldpagina noindex in de HTML en X-Robots-Tag in de respons. Controleer dat de sitemap leeg is en dat geen beacon laadt. Een preview is openbaar. Gebruik uitsluitend fictieve gegevens.
 3. Maak binnen het gratis D1-abonnement algohusky-referrals. Voer [schema.sql](../cloudflare/schema.sql) in de D1-console uit. Koppel de database in Pages bij de productie-instellingen als REFERRALS. Kies bij overschrijding van de Functions-limiet voor fail open zodat statische inhoud bereikbaar blijft. De teller en de Worker-redirects kunnen dan tijdelijk uitvallen. Controleer het verbruik. Schakel geen betaald abonnement in.
