@@ -1,0 +1,26 @@
+id,branded,question,source,status,intent,target,expected
+01,no,Wie kan mijn zelfgebouwde dashboard aanpassen of gegevens eruit halen?,A1,found,toegang,/vibe-code-audit/,Rechten om te lezen te wijzigen en te exporteren
+02,no,Kan Claude mijn andere mailboxen lezen als ik alleen facturen wil verwerken?,A2,assumed,privacy,/articles/zelfgebouwde-ai-app-veilig/,Toegang van de koppeling vergelijken met de taak
+03,no,Blijft mijn automatisering draaien als ik mijn laptop uitzet?,A3,found,hosting,/articles/app-van-laptop-naar-web/,Verschil tussen een lokale taak en een taak op een server
+04,no,Hoe voorkom ik dat mijn facturen zich tijdens mijn vakantie opstapelen?,A3,found,continuïteit,/articles/app-van-laptop-naar-web/,Controle op de laatste stap en opvolging bij fouten
+05,no,Kan een collega mijn planning aanpassen zonder mijn wachtwoord te krijgen?,A4,assumed,toegang,/articles/zelfgebouwde-ai-app-veilig/,Eigen accounts en beperkte rechten
+06,no,Wat gebeurt er met mijn AI-app als mijn laptop kapotgaat?,A4,assumed,herstel,/articles/app-van-laptop-naar-web/,Herstel van bestanden en instellingen testen
+07,no,Waarom kan mijn AI-assistent niet bij software die via een extern bureaublad draait?,A5,found,koppeling,/articles/app-van-laptop-naar-web/,Onderscheid tussen lokale en externe omgeving
+08,no,Hoe weet ik of mijn zelfgebouwde app technisch goed in elkaar zit?,A5,assumed,architectuur,/vibe-code-audit/,Afhankelijkheden en wijzigbaarheid beoordelen
+09,no,Wat kost een audit van een app die ik met AI heb gebouwd?,A6,assumed,prijs,/articles/kosten-app-audit/,Prijs hangt af van de omvang en de oplevering
+10,no,Wie kan mijn AI-app controleren voordat ik er klanten mee laat werken?,A1,assumed,inkoop,/vibe-code-audit/,Menselijke beoordeling met afgebakende opdracht
+11,no,Kan een AI-dienst mijn klantgegevens gebruiken om een model te trainen?,B1,found,privacy,/articles/ai-en-klantgegevens/,Controleer productvoorwaarden en accountinstellingen
+12,no,Hoe kunnen persoonsgegevens via een AI-assistent bij de verkeerde persoon belanden?,B1,found,privacy,/articles/klantgegevens-afschermen/,Autorisatie en ontvangers controleren
+13,no,Is een app van Lovable of Claude veilig voor klantgegevens?,B1,assumed,veiligheid,/articles/ai-en-klantgegevens/,Het gereedschap alleen bepaalt de veiligheid niet
+14,no,Mag ik klantgegevens verwerken in een app die ik zelf heb gebouwd?,B1,assumed,AVG,/articles/avg-zelfgebouwde-app/,Technische controle en juridische beoordeling onderscheiden
+15,no,Kan een klant in mijn portaal de gegevens van een ander zien?,B1,assumed,toegang,/articles/klantgegevens-afschermen/,Controle per klant met fictieve gegevens
+16,no,Wat verandert er aan de beveiliging als ik mijn mailbox aan mijn CRM koppel?,B2,found,koppeling,/articles/zelfgebouwde-ai-app-veilig/,Gegevensstromen en toegangsrechten nagaan
+17,no,Hoe test ik mijn AI-app zonder echte klantgegevens te delen?,B3,assumed,privacy,/articles/klantgegevens-afschermen/,Fictieve dossiers en gescheiden testaccounts
+18,no,Is mijn app die ik met AI heb gebouwd veilig?,B1,assumed,veiligheid,/articles/zelfgebouwde-ai-app-veilig/,Zes praktische controles met duidelijke grenzen
+19,no,Hoe controleer ik of mijn AI-assistent de juiste gegevens uit een klantdossier gebruikt?,B4,assumed,betrouwbaarheid,/articles/zelfgebouwde-ai-app-veilig/,Voorbeelden vergelijken met de bron
+20,no,Hoe zet ik een app van mijn laptop online?,A3,assumed,hosting,/articles/app-van-laptop-naar-web/,Hosting en beheer uitleggen
+21,yes,Wat controleert AlgoHusky als ik zelf een dashboard heb gebouwd?,A1,assumed,aanbod,/vibe-code-audit/,Eén werkproces en een schriftelijk plan
+22,yes,Hoeveel kost de Vibe code audit van AlgoHusky en wat krijg ik ervoor?,A6,assumed,prijs,/vibe-code-audit/,€495 excl. btw en 90 minuten en een plan binnen drie werkdagen
+23,yes,Kan AlgoHusky beoordelen wat er gebeurt als ik mijn computer uitzet?,A3,assumed,continuïteit,/vibe-code-audit/,Afhankelijkheid van laptop en account
+24,yes,Moet ik AlgoHusky toegang geven tot echte klantgegevens?,B1,assumed,privacy,/vibe-code-audit/,Fictieve gegevens en geen wachtwoorden delen
+25,yes,Wie kijkt bij AlgoHusky persoonlijk mee naar mijn app?,B4,assumed,vertrouwen,/over/,Nikola Kasev

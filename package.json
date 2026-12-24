@@ -9,7 +9,8 @@
     "preview": "astro preview --config astro.public.mjs",
     "dev:site": "astro dev --config astro.public.mjs --port 4322 --host 127.0.0.1",
     "dev:designs": "npm run dev",
-    "build:preview": "PUBLIC_STAGE=preview npm run build"
+    "build:preview": "PUBLIC_STAGE=preview npm run build",
+    "monthly": "node scripts/monthly.mjs"
   },
   "engines": {
     "node": ">=24.12.0"
