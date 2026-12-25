@@ -1,0 +1,38 @@
+---
+import Page from "../components/Page.astro";
+---
+
+<Page>
+  <article class="prose">
+    <div class="label kicker">Demonstratie · Transport</div>
+    <h1>Automatisch reageren op nieuwe vrachten</h1>
+    <p>
+      Een planner kan een vrachtplatform niet de hele dag in de gaten houden. In
+      deze demonstratie zie je hoe software het aanbod volgt en op een nieuwe
+      vracht reageert.
+    </p>
+    <video
+      controls
+      playsinline
+      preload="none"
+      width="800"
+      height="450"
+      aria-label="Demonstratie van automatische reacties op vrachtverzoeken"
+      aria-describedby="uitleg"
+    >
+      <source src="/demo.mp4" type="video/mp4" />
+      <a href="/demo.mp4">Download de video</a>
+    </video>
+    <p id="uitleg">
+      De video duurt 38 seconden en heeft geen geluid. Zodra er een nieuwe
+      vracht verschijnt, verstuurt het systeem een reactie. De planner hoeft
+      daarvoor het overzicht niet steeds te vernieuwen.
+    </p>
+    <p>
+      <a href="https://calendar.app.google/TSckgW1nCV5XhNJWA">
+        Plan een kort gesprek over de vrachtendemo
+      </a>{" "}
+      of bel <a href="tel:+31614803210">06 14803210</a>.
+    </p>
+  </article>
+</Page>

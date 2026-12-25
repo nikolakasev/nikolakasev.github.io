@@ -1,0 +1,65 @@
+---
+import Page from "../components/Page.astro";
+import Artwork from "../../src/components/Artwork.astro";
+import { audit } from "../../site.config";
+---
+
+<Page>
+  <section class="hero">
+    <div class="lead">
+      <div class="label kicker">AlgoHusky · Haarlem</div>
+      <h1>
+        Zelf een app gebouwd <span>met AI?</span>
+      </h1>
+      <p>
+        Je dashboard werkt. Nu wil je weten of je er klantgegevens aan kunt
+        toevertrouwen. AlgoHusky helpt ondernemers in Nederland die zelf een app
+        of automatisering hebben gebouwd.
+      </p>
+      <div class="book">
+        <a href={audit.path} class="primary">
+          Bekijk de Vibe code audit <span aria-hidden="true">→</span>
+        </a>
+        <strong>
+          €{audit.price} <small>excl. btw</small>
+        </strong>
+      </div>
+    </div>
+    <Artwork version={4} />
+  </section>
+  <section class="storyline">
+    <h2>Wat kan je app zien?</h2>
+    <div>
+      <p>
+        Je geeft een AI-assistent toegang tot je mailbox om facturen te lezen.
+        Kan de assistent nu ook bij personeelszaken? En wat gebeurt er met de
+        bijlagen als de verwerking klaar is?
+      </p>
+      <p>
+        <a href="/over/">Nikola Kasev</a> bekijkt samen met jou één werkproces.
+        Je krijgt binnen drie werkdagen een schriftelijk plan met de
+        belangrijkste risico’s en wat je eraan kunt doen.
+      </p>
+      <p>
+        Je kunt terecht met werk dat je bijvoorbeeld met Claude, ChatGPT,
+        Lovable, Bolt, Replit of Cursor hebt gemaakt. Je hoeft geen code te
+        kunnen lezen.
+      </p>
+    </div>
+  </section>
+  <section class="storyline">
+    <h2>Waar begin je?</h2>
+    <div>
+      <p>
+        <a href="/vibe-code-audit/#werkwijze">
+          Lees hoe de beoordeling verloopt
+        </a>{" "}
+        en wat je vooraf klaarlegt.
+      </p>
+      <p>
+        Wil je eerst zelf iets uitzoeken? Bekijk{" "}
+        <a href="/articles/">de onderwerpen over appveiligheid en hosting</a>.
+      </p>
+    </div>
+  </section>
+</Page>

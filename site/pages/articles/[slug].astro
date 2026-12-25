@@ -1,0 +1,43 @@
+---
+import Page from "../../components/Page.astro";
+import { published, company } from "../../../site.config";
+export function getStaticPaths() {
+  return published.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+const { article } = Astro.props;
+---
+
+<Page>
+  <article class="prose">
+    <h1>{article.title}</h1>
+    <p>
+      Door <a href="/over/">{company.founder}</a> voor AlgoHusky
+    </p>
+    <p>
+      Gepubliceerd op{" "}
+      <time datetime={article.published}>{article.published}</time>. Bijgewerkt
+      op <time datetime={article.modified}>{article.modified}</time>.
+    </p>
+    <img
+      src={article.image}
+      alt={article.alt}
+      width={article.width}
+      height={article.height}
+    />
+    {article.sections.map(({ heading, text }) => (
+      <section>
+        <h2>{heading}</h2>
+        <p>{text}</p>
+      </section>
+    ))}
+    <p>
+      <a href="/vibe-code-audit/">
+        Laat je eigen werkproces beoordelen met de Vibe code audit
+      </a>
+      .
+    </p>
+  </article>
+</Page>

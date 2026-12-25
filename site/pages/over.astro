@@ -1,0 +1,51 @@
+---
+import Page from "../components/Page.astro";
+import { company } from "../../site.config";
+---
+
+<Page>
+  <article class="prose">
+    <div class="label kicker">Oprichter van AlgoHusky</div>
+    <h1>{company.founder}</h1>
+    <p>
+      Ik ben Nikola Kasev. Vanuit Haarlem help ik ondernemers in Nederland die
+      met AI een app hebben gebouwd. Ik voer de{" "}
+      <a href="/vibe-code-audit/">Vibe code audit</a> zelf uit.
+    </p>
+    <h2>Hoe ik je app beoordeel</h2>
+    <p>
+      Ik begin met een vraag. Wat moet er aan het einde van een werkproces
+      gebeurd zijn? Een factuur kan bijvoorbeeld al in je dashboard staan
+      terwijl de e-mail aan je boekhouder nog in je concepten staat.
+    </p>
+    <p>
+      Je laat me één voorbeeld zien. Ik kijk welke onderdelen het werk doen,
+      waar ze gegevens bewaren en wat er gebeurt als een stap uitvalt. In mijn
+      advies maak ik duidelijk wat ik heb gezien en wat nog onzeker is.
+    </p>
+    <h2>Waar ik me mee bezighoud</h2>
+    <ul>
+      {company.topics.map((topic) => (
+        <li>{topic}</li>
+      ))}
+    </ul>
+    <p>
+      Bekijk mijn <a href={company.linkedin}>profiel op LinkedIn</a> of mail me
+      via <a href={"mailto:" + company.email}>{company.email}</a>.
+    </p>
+    <p>
+      Benieuwd naar een automatisering in de praktijk?{" "}
+      <a href="/demo/">Bekijk de korte demonstratie voor transportbedrijven</a>.
+    </p>
+    <h2 id="statistieken">Webstatistieken</h2>
+    <p>
+      Op algohusky.com gebruiken we Cloudflare Web Analytics om te zien hoe snel
+      de pagina’s laden. Daarvoor plaatsen we geen cookies.
+    </p>
+    <p>
+      Als je browser de verwijzende website doorgeeft, zien we ook via welke
+      website je hier terechtkwam. Zo kunnen we bijvoorbeeld zien hoeveel
+      bezoeken via ChatGPT binnenkomen.
+    </p>
+  </article>
+</Page>

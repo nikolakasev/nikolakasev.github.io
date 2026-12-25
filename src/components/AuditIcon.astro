@@ -1,0 +1,117 @@
+---
+import { leakIcons } from "../leakIcons";
+export const styles = ["A", "B", "C", "D"] as const;
+const { topic, style, leak } = Astro.props as {
+  topic: number;
+  leak?: number;
+  style: (typeof styles)[number];
+};
+const ink = "#171714",
+  orange = "#fa510d",
+  paper = "#faf9f4";
+const isLeak = style === "C" && topic === 1;
+const size = isLeak ? 40 : { A: 36, B: 24, C: 20, D: 16 }[style];
+---
+
+<svg
+  class="audit-icon"
+  data-art={style}
+  data-leak={leak}
+  aria-hidden="true"
+  viewBox={"0 0 " + size + " " + size}
+  shape-rendering="crispEdges"
+  fill={ink}
+>
+  {style === "A" && topic === 0 && (
+    <g>
+      <path d="M2 5h27v21H2z" />
+      <path fill={paper} d="M4 7h23v3H4zM4 12h23v12H4z" />
+      <path d="M5 8h2v1H5zM8 8h2v1H8zM6 17h3v3H6zM11 17h3v3h-3zM16 17h3v3h-3z" />
+      <path d="M21 21v-6h2v-2h6v2h2v6h3v12H18V21z" />
+      <path fill={paper} d="M23 21v-5h6v5z" />
+      <path fill={orange} d="M20 23h12v8H20z" />
+      <path d="M24 25h4v3h-1v2h-2v-2h-1z" />
+    </g>
+  )}
+  {style === "A" && topic === 1 && (
+    <g>
+      <path d="M3 13h30v18H3zM9 3h18v13H9z" />
+      <path fill={paper} d="M11 5h14v16H11z" />
+      <path d="M14 8h8v2h-8zM14 12h8v2h-8zM5 15h5v2h4v2h8v-2h4v-2h5v10H5z" />
+      <path fill={orange} d="M5 17h4v2h4v2h10v-2h4v-2h4v12H5z" />
+      <path fill={paper} d="M21 23h5v3h2v6h-9v-6h2z" />
+      <path d="M23 24h1v3h2v2h1v3h-2v1h-3v-1h-2v-3h1v-2h2z" />
+    </g>
+  )}
+  {style === "A" && topic === 2 && (
+    <g>
+      <path d="M7 25V17h10v-6h2v6h10v8h-2v-6H9v6z" />
+      {[
+        [11, 1],
+        [1, 21],
+        [21, 21],
+      ].map(([x, y], i) => (
+        <g transform={"translate(" + x + " " + y + ")"}>
+          <path d="M0 3h3V2h2V1h4v1h2v1h3v9h-3v1H9v1H5v-1H3v-1H0z" />
+          <path
+            fill={i === 0 ? orange : paper}
+            d="M3 4h2V3h4v1h2v1H9v1H5V5H3zM2 6h2v1h2v5H5v-1H2zM8 8h2V7h2v4H9v1H8z"
+          />
+        </g>
+      ))}
+    </g>
+  )}
+  {style === "B" && topic === 0 && (
+    <g>
+      <path d="M6 11V5h2V3h2V2h4v1h2v2h2v6h3v11H3V11z" />
+      <path fill={paper} d="M8 11V6h2V4h4v2h2v5z" />
+      <path fill={orange} d="M5 13h14v7H5z" />
+      <path d="M10 14h4v3h-1v2h-2v-2h-1z" />
+    </g>
+  )}
+  {style === "B" && topic === 1 && (
+    <g>
+      <path fill-rule="evenodd" d="M2 3h20v15H2zM4 5h16v11H4z" />
+      <path d="M4 5h3v2h3v2h4V7h3V5h3v2h-2v2h-3v2H9V9H6V7H4z" />
+      <path fill={paper} d="M13 14h9v5h-9z" />
+      <path fill={orange} d="M17 12h1v3h2v2h1v4h-2v1h-3v-1h-2v-4h1v-2h2z" />
+    </g>
+  )}
+  {style === "B" && topic === 2 && (
+    <g>
+      <path d="M11 7h2v4h7v5h-2v-3H6v3H4v-5h7zM1 15h8v7H1zM15 15h8v7h-8z" />
+      <path fill={paper} d="M3 17h4v3H3zM17 17h4v3h-4z" />
+      <path fill={orange} d="M8 2h8v7H8z" />
+    </g>
+  )}
+  {isLeak &&
+    leakIcons[(leak ?? 4) - 1].layers.map((d, i) => (
+      <path d={d} fill={i % 2 ? paper : orange} />
+    ))}
+  {style === "C" && !isLeak && (
+    <g fill={orange} fill-rule="evenodd">
+      <path
+        d={
+          [
+            "M5 8V4h2V2h6v2h2v4h3v11H2V8zM7 8h6V4H7zM4 10h12v7H4zM9 12h2v3H9z",
+            "",
+            "M7 1h6v6h-2v2h6v4h2v6h-6v-6h2v-2H5v2h2v6H1v-6h2V9h6V7H7zM9 3v2h2V3zM3 15v2h2v-2zM15 15v2h2v-2z",
+          ][topic]
+        }
+      />
+    </g>
+  )}
+  {style === "D" && (
+    <path
+      fill={orange}
+      fill-rule="evenodd"
+      d={
+        [
+          "M4 7V3h2V1h4v2h2v4h2v8H2V7zM6 7h4V3H6z",
+          "M7 1h2v3h2v3h2v2h1v4h-2v2H4v-2H2V9h1V7h2V4h2z",
+          "M5 1h6v6H5zM1 9h6v6H1zM9 9h6v6H9z",
+        ][topic]
+      }
+    />
+  )}
+</svg>

@@ -1,0 +1,305 @@
+---
+import { leakIcons } from "../leakIcons";
+import Workflow from "../components/Workflow.astro";
+import Layout from "../components/Layout.astro";
+import Opening from "../components/Opening.astro";
+import "../layouts.css";
+import Check from "../components/Check.astro";
+import Book from "../components/Book.astro";
+import Icon from "../components/Icon.astro";
+import { editions, price, questions, variants } from "../content";
+export function getStaticPaths() {
+  return variants.map((name, i) => ({
+    params: { version: String(i + 1) },
+    props: { name },
+  }));
+}
+const v = Number(Astro.params.version);
+const edition = editions[[1, 0, 2, 1, 3][v - 1]];
+---
+
+<Layout title={"Vibe code audit · " + Astro.props.name} version={v}>
+  <main class="wrap">
+    {v !== 3 && <Opening v={v} />}
+    {v === 1 && (
+      <div class="facts">
+        {(
+          [
+            ["search", "Eén werkproces"],
+            ["clock", "90 minuten schermdelen"],
+            ["file", "Actieplan binnen 3 werkdagen"],
+          ] as const
+        ).map(([icon, label]) => (
+          <div>
+            <Icon name={icon} />
+            {label}
+          </div>
+        ))}
+      </div>
+    )}
+    <div class="reading">
+      {v === 3 && (
+        <aside class="contents">
+          <div class="label">In dit dossier</div>
+          {[
+            "De controle",
+            "Online risico’s",
+            "Voorbeeld",
+            "Werkwijze",
+            "Vragen",
+          ].map((item, i) => (
+            <a
+              href={
+                "#" +
+                ["controle", "hosting", "voorbeeld", "werkwijze", "vragen"][i]
+              }
+            >
+              <span>0{i + 1}</span> {item}
+            </a>
+          ))}
+          <Book />
+        </aside>
+      )}
+      <div class="sections">
+        {v === 3 && <Opening v={v} />}
+        {v === 1 && <Workflow edition={edition} />}
+        <section class="split review" id="controle">
+          <div>
+            <div class="label kicker">De audit</div>
+            <h2>Wat controleren we?</h2>
+            <p>
+              Je laat één werkproces zien dat je met AI hebt gebouwd. We
+              beoordelen de beveiliging en de technische opbouw aan de hand van
+              drie vragen.
+            </p>
+          </div>
+          <div>
+            <h3>Wie kan je dashboard aanpassen?</h3>
+            <p>
+              Je wilt dat een collega de planning kan aanpassen. Mag die ook
+              gegevens exporteren? We controleren de rechten per account en
+              bekijken wie wachtwoorden en API-sleutels kan lezen.
+            </p>
+            <h3>Welke persoonsgegevens kan AI lezen?</h3>
+            <p>
+              Je wilt facturen uit één map verwerken. Kan Claude ook bij je
+              andere mailboxen? We bekijken welke persoonsgegevens de koppeling
+              kan lezen, welke ze doorstuurt en waar kopieën achterblijven.
+            </p>
+            <h3>Is de app technisch goed opgebouwd?</h3>
+            <p>
+              We beoordelen de architectuur van je app. Zijn de berekeningen, de
+              opslag en het scherm van elkaar gescheiden? We kijken of je één
+              onderdeel kunt aanpassen en testen zonder de rest van de app te
+              verstoren.
+            </p>
+          </div>
+        </section>
+        <section class="split review" id="hosting">
+          <div>
+            <div class="label kicker">Voor gehoste toepassingen</div>
+            <h2>Draait je automatisering al op een server?</h2>
+            <p>
+              Dan beoordelen we ook welke bedreigingen er zijn en controleren we
+              de relevante broncode van je werkproces. Dit geldt ook als je een
+              clouddienst gebruikt.
+            </p>
+          </div>
+          <div>
+            <h3>Dreigingsanalyse</h3>
+            <p>
+              Wie kan je toepassing bereiken? Welke bedrijfsgegevens,
+              klantgegevens en inloggegevens kunnen daarbij in verkeerde handen
+              vallen? We beoordelen hoe waarschijnlijk dat is en wat de gevolgen
+              voor je bedrijf zijn.
+            </p>
+            <h3>Secure code review</h3>
+            <p>
+              We controleren de code die toegang regelt en gegevens verwerkt op
+              kwetsbaarheden. We kijken bijvoorbeeld of een klant alleen zijn
+              eigen facturen kan openen en of wachtwoorden of API-sleutels in
+              logbestanden kunnen belanden.
+            </p>
+            <p>
+              Je actieplan vermeldt per bevinding welke gegevens risico lopen,
+              wat je als eerste kunt herstellen en welke onderdelen verder
+              onderzoek vragen.
+            </p>
+          </div>
+        </section>
+        {(v === 3 || v === 5) && <Workflow edition={edition} />}
+        <section class="split scope" id="werkwijze">
+          <div>
+            <div class="label kicker">De werkwijze</div>
+            <h2>Wat krijg je voor €{price}?</h2>
+            <p>
+              Je krijgt een overzicht van de risico’s en een lijst met
+              verbeteringen in volgorde van prioriteit. We vermelden ook wat we
+              tijdens het gesprek niet konden controleren.
+            </p>
+            <Book />
+          </div>
+          <ol>
+            <li>
+              <h3>Kies één proces</h3>
+              <p>
+                Je betaalt vooraf en kiest daarna een tijdstip. Neem een
+                voorbeeld mee met fictieve gegevens. Houd wachtwoorden en
+                API-sleutels verborgen.
+              </p>
+            </li>
+            <li>
+              <h3>Deel 90 minuten je scherm</h3>
+              <p>
+                Je laat de instellingen en koppelingen zien. We bespreken waar
+                gegevens terechtkomen en hoe je fouten herkent. Draait je
+                automatisering al op een server? Zorg dan dat je ook de
+                relevante broncode kunt laten zien.
+              </p>
+            </li>
+            <li>
+              <h3>Ontvang je actieplan</h3>
+              <p>
+                Binnen drie werkdagen lees je wat werkt en wat je als eerste
+                kunt verbeteren. Je ziet wat je zelf kunt doen. Voor uitvoering
+                door AlgoHusky kun je apart een offerte aanvragen.
+              </p>
+            </li>
+          </ol>
+        </section>
+        {v === 5 && <Check />}
+        <section class="split faq" id="vragen">
+          <h2>Veelgestelde vragen</h2>
+          <div>
+            {questions.map(([question, answer]) => (
+              <details>
+                <summary>
+                  {v === 1 && question.includes("vakantie")
+                    ? "Wat gebeurt er als mijn laptop uitstaat?"
+                    : question}
+                </summary>
+                <p>{answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      </div>
+    </div>
+    <section class="end">
+      <h2>Laat je automatisering controleren.</h2>
+      <Book />
+    </section>
+  </main>
+  <footer class="company">
+    <span>© 2026 AlgoHusky</span>
+    <a href="/NLdigital-Voorwaarden-NL.pdf" target="_blank" rel="noopener">
+      Algemene voorwaarden
+    </a>
+    <span>KvK: 86983644</span>
+    <span>Btw: NL004335341.B.60</span>
+  </footer>
+  <dialog aria-labelledby="order">
+    <form method="dialog">
+      <button aria-label="Sluiten">×</button>
+    </form>
+    <div class="label kicker">Overzicht</div>
+    <h2 id="order">Vibe code audit</h2>
+    <p>
+      We beoordelen de beveiliging en architectuur van één werkproces. Je deelt
+      90 minuten je scherm en ontvangt een schriftelijk actieplan binnen drie
+      werkdagen.
+    </p>
+    <p>
+      Bij een gehoste automatisering zijn een dreigingsanalyse en een secure
+      code review van het gekozen werkproces inbegrepen.
+    </p>
+    <h3>€{price} excl. btw</h3>
+    <p>Je betaalt eerst. Daarna kies je een tijdstip in de agenda.</p>
+    <small>
+      Dit is een preview. Betalen en inplannen zijn nog niet beschikbaar.
+    </small>
+  </dialog>
+  {import.meta.env.DEV && (
+    <aside class="switch" hidden aria-label="Ontwerpen">
+      <a href="/" aria-label="Alle ontwerpen">
+        ▦
+      </a>
+      {v === 2 && (
+        <>
+          <a href="/datalekken/" class="icon-overview">
+            Datalekken
+          </a>
+          {leakIcons.map(({ name }, i) => (
+            <button data-choice={i + 1} aria-label={name} title={name}>
+              {i + 1}
+            </button>
+          ))}
+        </>
+      )}
+      {v !== 2 &&
+        variants.map((name, i) => (
+          <a
+            href={"/" + (i + 1) + "/"}
+            aria-label={name}
+            aria-current={i + 1 === v ? "page" : undefined}
+          >
+            {i + 1}
+          </a>
+        ))}
+      <button aria-label="Verberg ontwerpen">×</button>
+    </aside>
+  )}
+</Layout>
+<script>
+  const modal = document.querySelector("dialog")!;
+  document
+    .querySelectorAll("[data-book]")
+    .forEach((button) =>
+      button.addEventListener("click", () => modal.showModal()),
+    );
+  const menu = document.querySelector<HTMLElement>(".switch");
+  if (menu && window.self === window.top) {
+    menu.hidden = false;
+    menu.querySelector<HTMLButtonElement>(
+      "button:not([data-choice])",
+    )!.onclick = () => (menu.hidden = true);
+  }
+  const choices = document.querySelectorAll<HTMLButtonElement>("[data-choice]");
+  const url = new URL(location.href);
+  const oldStyle = url.searchParams.get("icons");
+  function showLeak(value: string) {
+    const number = Array.from(
+      document.querySelectorAll<SVGElement>(".icon-slot [data-leak]"),
+    ).some((icon) => icon.dataset.leak === value)
+      ? value
+      : "4";
+    document
+      .querySelectorAll<SVGElement>(".icon-slot [data-leak]")
+      .forEach((icon) => {
+        icon.classList.toggle("inactive", icon.dataset.leak !== number);
+      });
+    choices.forEach((button) =>
+      button.setAttribute(
+        "aria-pressed",
+        String(
+          button.dataset.choice === number &&
+            document.documentElement.dataset.icons === "C",
+        ),
+      ),
+    );
+  }
+  document.documentElement.dataset.icons =
+    oldStyle && ["A", "B", "D"].includes(oldStyle) ? oldStyle : "C";
+  showLeak(url.searchParams.get("leak") ?? "4");
+  choices.forEach(
+    (button) =>
+      (button.onclick = () => {
+        const next = new URL(location.href);
+        next.searchParams.delete("icons");
+        next.searchParams.set("leak", button.dataset.choice!);
+        history.replaceState(null, "", next);
+        document.documentElement.dataset.icons = "C";
+        showLeak(button.dataset.choice!);
+      }),
+  );
+</script>

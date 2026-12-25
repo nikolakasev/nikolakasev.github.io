@@ -1,0 +1,66 @@
+---
+import "../layouts.css";
+import Layout from "../components/Layout.astro";
+import { variants } from "../content";
+---
+
+<Layout title="Vibe code audit · Ontwerpen">
+  <main class="wrap gallery">
+    <div class="galleryHead">
+      <div>
+        <h1>
+          Vibe code audit<span>.</span>
+        </h1>
+        <a class="reference" href="/1/">
+          <img src="/vakantie.svg" alt="" width="58" height="46" />
+          Origineel · Vakantie ↗
+        </a>
+      </div>
+      <div class="devices" role="group" aria-label="Voorbeeldformaat">
+        <button aria-pressed="true" data-size="desktop">
+          <svg viewBox="0 0 24 24">
+            <rect x="2" y="3" width="20" height="14" rx="1" />
+            <path d="M12 17v4M6 21h12" />
+          </svg>
+          Desktop
+        </button>
+        <button aria-pressed="false" data-size="mobile">
+          <svg viewBox="0 0 24 24">
+            <rect x="6" y="1" width="12" height="22" rx="2" />
+            <path d="M10 19h4" />
+          </svg>
+          Mobiel
+        </button>
+      </div>
+    </div>
+    <div class="grid" data-view="desktop">
+      {variants.slice(1).map((name, i) => (
+        <a href={"/" + (i + 2) + "/"} class="tile">
+          <div class="screen" inert>
+            <iframe
+              src={"/" + (i + 2) + "/?preview"}
+              title={name}
+              tabindex="-1"
+              scrolling="no"
+            ></iframe>
+          </div>
+          <div class="caption">
+            <b class="label">0{i + 2}</b>
+            {name}
+            <span aria-hidden="true">↗</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </main>
+</Layout>
+<script>
+  const grid = document.querySelector<HTMLElement>(".grid")!;
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-size]");
+  for (const button of buttons)
+    button.onclick = () => {
+      grid.dataset.view = button.dataset.size;
+      for (const item of buttons)
+        item.setAttribute("aria-pressed", String(item === button));
+    };
+</script>

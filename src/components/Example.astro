@@ -1,0 +1,58 @@
+---
+import Icon from "./Icon.astro";
+const { diagram } = Astro.props;
+const steps = [
+  ["mail", "E-mail binnen", "Automatisch"],
+  ["file", "Pdf opgeslagen", "Automatisch"],
+  ["hand", "Factuur versturen", "Handmatig"],
+  ["book", "Factuur geboekt", "Na ontvangst"],
+] as const;
+---
+
+{diagram ? (
+  <figure class="process">
+    <figcaption class="label">Voorbeeld · Factuurverwerking</figcaption>
+    <ol>
+      {steps.map(([icon, name, mode]) => (
+        <li>
+          <Icon name={icon} />
+          <div>
+            <strong>{name}</strong>
+            <small>{mode}</small>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </figure>
+) : (
+  <figure class="report">
+    <figcaption class="label">
+      <Icon name="file" /> Auditrapport <span>Voorbeeld</span>
+    </figcaption>
+    <h3>Inkomende facturen</h3>
+    <dl>
+      <div>
+        <dt>
+          <i></i>Opslag
+        </dt>
+        <dd>De pdf komt automatisch in de juiste map.</dd>
+      </div>
+      <div>
+        <dt>
+          <i></i>Risico
+        </dt>
+        <dd>
+          De e-mail blijft als concept staan tot jij op ‘Verzenden’ klikt.
+        </dd>
+      </div>
+      <div>
+        <dt>
+          <i></i>Eerste actie
+        </dt>
+        <dd>
+          Geef een collega toegang tot de concepten. Test samen één factuur.
+        </dd>
+      </div>
+    </dl>
+  </figure>
+)}

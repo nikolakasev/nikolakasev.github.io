@@ -1,0 +1,42 @@
+---
+import { checks } from "../content";
+---
+
+<section class="check" aria-label="Zelfcheck">
+  <div class="label">
+    Zelfcheck <output>0 / 5</output>
+  </div>
+  <h2>Wat herken je?</h2>
+  {checks.map(([prompt]) => (
+    <label>
+      <input type="checkbox" />
+      {prompt}
+    </label>
+  ))}
+  <div class="advice" aria-live="polite">
+    <p>Vink aan wat voor jouw automatisering geldt.</p>
+    <ul>
+      {checks.map(([, advice]) => (
+        <li hidden>{advice}</li>
+      ))}
+    </ul>
+  </div>
+</section>
+<script>
+  const box = document.querySelector(".check");
+  if (box) {
+    const inputs = [...box.querySelectorAll("input")];
+    const update = () => {
+      const total = inputs.filter((input) => input.checked).length;
+      box.querySelector("output")!.value = total + " / " + inputs.length;
+      box.querySelector("p")!.textContent = total
+        ? "Dit kun je zelf controleren"
+        : "Vink aan wat voor jouw automatisering geldt.";
+      box
+        .querySelectorAll("li")
+        .forEach((item, i) => (item.hidden = !inputs[i].checked));
+    };
+    box.addEventListener("change", update);
+    update();
+  }
+</script>

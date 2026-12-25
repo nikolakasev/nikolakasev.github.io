@@ -1,0 +1,71 @@
+name: Deploy GitHub Pages
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+env:
+  ASTRO_TELEMETRY_DISABLED: "1"
+  PUBLIC_CF_BEACON: ${{ vars.PUBLIC_CF_BEACON }}
+jobs:
+  build:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Require the Web Analytics site token
+        run: test -n "$PUBLIC_CF_BEACON"
+      - run: npm run check
+      - run: node scripts/release.mjs before changes.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: indexnow-changes
+          path: changes.json
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+  verify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/download-artifact@v4
+        with:
+          name: indexnow-changes
+      - name: Wait for GitHub Pages caches to update
+        run: |
+          for attempt in {1..30}; do
+            if node scripts/release.mjs verify; then exit 0; fi
+            sleep 30
+          done
+          exit 1
+      - run: node scripts/release.mjs notify changes.json

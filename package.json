@@ -1,22 +1,31 @@
 {
-    "name": "algohusky-website",
-    "version": "1.0.0",
-    "description": "AlgoHusky's Company Website",
-    "main": "index.html",
-    "scripts": {
-        "build-css": "tailwindcss -i ./src/input.css -o ./style.css --watch",
-        "build-css-prod": "tailwindcss -i ./src/input.css -o ./style.css --minify",
-        "dev": "npm run build-css",
-        "build": "npm run build-css-prod"
-    },
-    "devDependencies": {
-        "tailwindcss": "^3.4.0"
-    },
-    "keywords": [
-        "tailwindcss",
-        "website",
-        "algohusky"
-    ],
-    "author": "AlgoHusky",
-    "license": "MIT"
+  "name": "algohusky-website",
+  "version": "2.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "build": "astro build --config astro.public.mjs && node scripts/assets.mjs && node scripts/discovery.mjs",
+    "preview": "astro preview --config astro.public.mjs",
+    "dev:site": "astro dev --config astro.public.mjs --port 4322 --host 127.0.0.1",
+    "dev:designs": "npm run dev",
+    "build:preview": "PUBLIC_STAGE=preview npm run build",
+    "monthly": "node scripts/monthly.mjs",
+    "check": "npm run build && node scripts/check.mjs",
+    "check:preview": "PUBLIC_STAGE=preview npm run check"
+  },
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/merriweather": "^5.3.1",
+    "@fontsource/source-serif-4": "^5.3.2",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "cheerio": "^1.2.0",
+    "csv-parse": "^7.0.3"
+  }
 }

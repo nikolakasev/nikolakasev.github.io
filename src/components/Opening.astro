@@ -1,0 +1,242 @@
+---
+import { leakIcons } from "../leakIcons";
+import AuditIcon, { styles } from "./AuditIcon.astro";
+import Artwork from "./Artwork.astro";
+import Book from "./Book.astro";
+import { editions } from "../content";
+const { v } = Astro.props;
+const topics = [
+  [
+    "Inloggegevens",
+    "Kan een buitenstaander met je wachtwoord namens jou facturen versturen? We controleren waar je app wachtwoorden en API-sleutels bewaart en wie erbij kan.",
+  ],
+  [
+    "Datalekken",
+    "Kan een klant de gegevens van een andere klant zien? We controleren of je app bij elk verzoek nagaat welke gegevens die klant mag inzien.",
+  ],
+  [
+    "Architectuur",
+    "Kan een klant op het scherm een andere prijs zien dan op de offerte? We controleren of je app voor beide bedragen dezelfde berekening gebruikt.",
+  ],
+];
+const prompts = [
+  [
+    "Wie kan mijn dashboard aanpassen?",
+    "Je wilt dat een collega zelf de planning kan aanpassen. Kan die ook klantgegevens exporteren? We bekijken welke rechten ieder account heeft en wie bij de wachtwoorden kan.",
+  ],
+  [
+    "Hoe zit het met klantgegevens en de AVG?",
+    "We volgen een fictieve factuur. We bekijken welke mailboxen de AI-dienst kan lezen en welke persoonsgegevens de dienst ontvangt. Je krijgt technische aandachtspunten voor je AVG-beoordeling.",
+  ],
+  [
+    "Zit mijn automatisering goed in elkaar?",
+    "We beoordelen de architectuur van je app. Kun je een berekening aanpassen en testen zonder dat je ook de opslag of de schermen moet wijzigen?",
+  ],
+  [
+    "En als mijn app al online staat?",
+    "Dan zijn een dreigingsanalyse en een secure code review van je werkproces inbegrepen. We kijken welke kwetsbaarheden bedrijfsgegevens, klantgegevens of inloggegevens kunnen blootstellen.",
+  ],
+];
+---
+
+<div id="audit">
+  {v === 1 && (
+    <section class="hero">
+      <div class="lead">
+        <div class="label kicker">Vibe code audit</div>
+        <h1>
+          Werkt je automatisering ook als je <span>op vakantie bent?</span>
+        </h1>
+        <p>
+          Je hebt met AI je werk geautomatiseerd. We bekijken samen wat er
+          blijft draaien als jij er een week niet bent.
+        </p>
+        <Book />
+      </div>
+      <img
+        class="artwork"
+        src="/vakantie.svg"
+        width="560"
+        height="450"
+        alt=""
+      />
+    </section>
+  )}
+  {v === 2 && (
+    <section class="columns">
+      <h1>
+        Vibe code audit<span>.</span>
+      </h1>
+      <p>
+        Je hebt zelf een app of dashboard gebouwd met AI. Hoe weet je of de
+        opzet deugt?
+      </p>
+      <div class="topics">
+        {topics.map(([title, text], i) => (
+          <article>
+            <div class="icon-slot">
+              {styles.map((style) =>
+                i === 1 && style === "C" ? (
+                  leakIcons.map((_, j) => (
+                    <AuditIcon topic={i} style="C" leak={j + 1} />
+                  ))
+                ) : (
+                  <AuditIcon topic={i} style={style} />
+                ),
+              )}
+            </div>
+            <h2>{title}</h2>
+            <p>{text}</p>
+          </article>
+        ))}
+      </div>
+      <div class="offerline">
+        <a href="#hosting">Al online? Bekijk de extra controles ↓</a>
+        <Book />
+      </div>
+    </section>
+  )}
+  {v === 2 && (
+    <blockquote class="quote customer-quote">
+      “Ik weet niet in hoeverre zo’n dashboardje
+      beveiligd is.”
+    </blockquote>
+  )}
+  {v === 3 && (
+    <article class="feature">
+      <div class="label kicker">Dossier &nbsp; / &nbsp; Vibe code audit</div>
+      <h1>Van mailbox tot boekhouding</h1>
+      <p>
+        Hoe controleer je of een automatisering die je zelf met AI hebt gebouwd
+        ook veilig is?
+      </p>
+      <figure>
+        <Artwork version={2} />
+        <figcaption class="label">Fig. 01 &nbsp; Inkomende factuur</figcaption>
+      </figure>
+      <p class="story">
+        Een factuur komt per e-mail binnen. Claude haalt de factuur uit de
+        bijlagen en zet de pdf in OneDrive. Daarvoor heeft de app toegang tot al
+        je mailboxen. Is dat nodig?
+      </p>
+      <p class="story">
+        Op je dashboard staat de factuur al klaar. De e-mail aan de boekhouder
+        staat nog in je concepten. Wie klikt op verzenden als je computer
+        uitstaat?
+      </p>
+      <p class="story">
+        In de audit volgen we één factuur van begin tot eind. We kijken welke
+        gegevens de app nodig heeft en op welk moment het werk stilvalt zonder
+        jou.
+      </p>
+      <a class="hosting-link" href="#hosting">
+        Extra controles voor gehoste toepassingen ↓
+      </a>
+    </article>
+  )}
+  {v === 4 && (
+    <section class="specimen">
+      <div class="reportHead">
+        <div>
+          <h1>Vibe code audit</h1>
+          <p>Bekijk welke risico’s je in een actieplan kunt tegenkomen.</p>
+        </div>
+        <Book />
+      </div>
+      <div class="ledger">
+        <div class="ledgerList">
+          <div class="label">Voorbeelden uit de audit</div>
+          {editions.map(({ name }, i) => (
+            <button
+              type="button"
+              aria-controls={"sample-" + i}
+              aria-pressed={i === 0 ? "true" : "false"}
+            >
+              <span>0{i + 1}</span>
+              {name}
+              <b aria-hidden="true">→</b>
+            </button>
+          ))}
+        </div>
+        <div class="sheets" aria-live="polite">
+          {editions.map((item, i) => (
+            <article id={"sample-" + i} hidden={i !== 0}>
+              <Artwork version={i + 1} />
+              <div class="label">Voorbeeld &nbsp; / &nbsp; 0{i + 1}</div>
+              <h2>{item.title}</h2>
+              <dl>
+                {[
+                  ["Bevinding", item.finding],
+                  ["Risico", item.risk],
+                  ["Eerste actie", item.action],
+                ].map(([label, txt]) => (
+                  <div>
+                    <dt>{label}</dt>
+                    <dd>{txt}</dd>
+                  </div>
+                ))}
+              </dl>
+            </article>
+          ))}
+        </div>
+      </div>
+      <a class="hosting-link" href="#hosting">
+        Dreigingsanalyse en secure code review voor gehoste toepassingen ↓
+      </a>
+    </section>
+  )}
+  {v === 5 && (
+    <section class="answers">
+      <div class="questionArt">
+        {prompts.map((_, i) => (
+          <div hidden={i !== 0}>
+            <Artwork version={i + 1} />
+            <span class="label">
+              0{i + 1} / 04 &nbsp; · &nbsp; {editions[i].name}
+            </span>
+          </div>
+        ))}
+      </div>
+      <div class="questionCopy">
+        <h1>
+          Vibe code audit<span>.</span>
+        </h1>
+        <p>Wat wil je weten over je AI-automatisering?</p>
+        {prompts.map(([q, a], i) => (
+          <details name="topic" open={i === 0}>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+        <Book />
+        <a class="hosting-link" href="#hosting">
+          Wat controleren we als je app online staat? ↓
+        </a>
+      </div>
+    </section>
+  )}
+</div>
+<script>
+  const buttons =
+    document.querySelectorAll<HTMLButtonElement>(".ledgerList button");
+  const reports = document.querySelectorAll<HTMLElement>(".sheets article");
+  buttons.forEach(
+    (button, i) =>
+      (button.onclick = () => {
+        buttons.forEach((other, j) => {
+          other.setAttribute("aria-pressed", String(i === j));
+          reports[j].hidden = i !== j;
+        });
+      }),
+  );
+  const illustrations =
+    document.querySelectorAll<HTMLElement>(".questionArt > div");
+  document
+    .querySelectorAll<HTMLDetailsElement>(".questionCopy details")
+    .forEach((item, i) => {
+      item.addEventListener("toggle", () => {
+        if (item.open)
+          illustrations.forEach((art, j) => (art.hidden = i !== j));
+      });
+    });
+</script>
