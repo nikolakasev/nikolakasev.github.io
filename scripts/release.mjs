@@ -60,14 +60,13 @@ async function changes() {
   }
   return changed;
 }
-async function verify(base) {
-  const preview = base !== origin;
-  if (preview)
-    assert.match(base, /^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.pages\.dev$/);
+async function verify() {
+  const base = origin;
   const files = [
     "/robots.txt",
     "/sitemap.xml",
-    ...(!preview ? ["/" + key + ".txt"] : []),
+    "/demo.html",
+    "/" + key + ".txt",
   ];
   for (const p of files)
     assert(
@@ -85,18 +84,17 @@ async function verify(base) {
     );
     const $ = load(body);
     const count = $("script[data-cf-beacon]").length;
-    assert.equal(count, preview ? 0 : 1, p + " analytics");
-    if (!preview)
-      assert.equal(
-        $("script[data-cf-beacon]").attr("data-cf-beacon"),
-        load(local(p))("script[data-cf-beacon]").attr("data-cf-beacon"),
-      );
+    assert.equal(count, 1, p + " analytics");
+    assert.equal(
+      $("script[data-cf-beacon]").attr("data-cf-beacon"),
+      load(local(p))("script[data-cf-beacon]").attr("data-cf-beacon"),
+    );
     const excluded = /noindex/i.test(
       (r.headers.get("x-robots-tag") || "") +
         " " +
         ($("meta[name=robots]").attr("content") || ""),
     );
-    assert.equal(excluded, preview || !page.index, p);
+    assert.equal(excluded, !page.index, p);
   }
   for (const p of [
     "/NLdigital-Voorwaarden-NL.pdf",
@@ -107,16 +105,13 @@ async function verify(base) {
     await res.body?.cancel();
     assert.equal(res.status, 200, p);
   }
+  const home = load(await content(origin + "/index.html"));
+  assert.equal(home("link[rel=canonical]").attr("href"), origin + "/");
   const redirects = [
-    [base + "/index.html", base + "/"],
-    [base + "/demo.html", base + "/demo/"],
-    [base + "/over", base + "/over/"],
+    ["http://algohusky.com/", origin + "/"],
+    ["https://www.algohusky.com/over/", origin + "/over/"],
+    [origin + "/over", origin + "/over/"],
   ];
-  if (!preview)
-    redirects.push(
-      ["http://algohusky.com/", origin + "/"],
-      ["https://www.algohusky.com/over/", origin + "/over/"],
-    );
   for (const [from, to] of redirects) {
     const r = await request(from);
     assert.equal(r.status, 301, from);
@@ -129,11 +124,11 @@ if (mode === "before") {
   const urls = await changes();
   console.log("Changed URLs", urls);
   if (argument) writeFileSync(argument, JSON.stringify(urls));
-} else if (mode === "verify") await verify(argument || origin);
+} else if (mode === "verify") await verify();
 else if (mode === "notify") {
   assert.equal(process.env.GITHUB_REF, "refs/heads/master");
   assert.equal(process.env.GITHUB_EVENT_NAME, "workflow_dispatch");
-  await verify(origin);
+  await verify();
   const urlList = JSON.parse(readFileSync(argument, "utf8"));
   for (const url of urlList) {
     valid(url);

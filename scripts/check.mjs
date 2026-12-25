@@ -4,7 +4,7 @@ import { readFileSync, globSync, statSync } from "node:fs";
 import { load } from "cheerio";
 import { parse } from "csv-parse/sync";
 import { origin, pages, audit } from "../site.config.ts";
-import worker from "../dist/_worker.js";
+
 const test = process.env.PUBLIC_STAGE === "preview";
 const read = (p) => readFileSync("dist" + p, "utf8");
 const index = Object.keys(pages).filter((p) => !test && pages[p].index);
@@ -29,15 +29,23 @@ for (const bot of "Googlebot Google-Extended OAI-SearchBot ChatGPT-User Claude-S
 ))
   assert(robots.includes("User-agent: " + bot + "\nAllow: /\n"), bot);
 assert(robots.includes("Sitemap: " + origin + "/sitemap.xml"));
-const headers = read("/_headers");
-assert.equal(/noindex/i.test(headers), test);
-assert.doesNotMatch(headers, /noai|nosnippet|max-snippet/i);
+const legacy = load(read("/demo.html"));
+assert.equal(
+  legacy("meta[http-equiv=refresh]").attr("content"),
+  "0;url=/demo/",
+);
+assert.equal(legacy("meta[name=robots]").attr("content"), "noindex");
+assert.equal(legacy("link[rel=canonical]").attr("href"), origin + "/demo/");
+assert.equal(legacy("main a").attr("href"), "/demo/");
+assert(
+  pages["/demo/"] &&
+    !legacy("script").length &&
+    !read("/demo.html").includes("TODO(Nikola)"),
+);
 const html = (p) => (p.endsWith("/") ? p + "index.html" : p);
 assert.deepEqual(
   globSync("**/*.html", { cwd: "dist" }).sort(),
-  Object.keys(pages)
-    .map((p) => html(p).slice(1))
-    .sort(),
+  [...Object.keys(pages), "/demo.html"].map((p) => html(p).slice(1)).sort(),
 );
 const titles = new Set(),
   descriptions = new Set(),
@@ -189,27 +197,13 @@ const server = await preview({
   server: { host: "127.0.0.1", port: 4617 },
 });
 try {
-  const assets = {
-    fetch: (req) =>
-      fetch("http://127.0.0.1:" + server.port + new URL(req.url).pathname, {
-        redirect: "manual",
-      }),
-  };
   const get = (p) =>
-    worker.fetch(new Request(origin + p), { ASSETS: assets }, {});
+    fetch("http://127.0.0.1:" + server.port + p, { redirect: "manual" });
   for (const p of Object.keys(pages).filter((p) => p.endsWith("/"))) {
     const res = await get(p);
     assert.equal(res.status, 200, p);
     assert.equal(await res.text(), read(html(p)), p);
     if (index.includes(p)) assert(!res.headers.has("x-robots-tag"), p);
-    for (const alias of [
-      p + "index.html",
-      ...(p === "/" ? [] : [p.slice(0, -1), p.slice(0, -1) + ".html"]),
-    ]) {
-      const r = await get(alias);
-      assert.equal(r.status, 301, alias);
-      assert.equal(r.headers.get("location"), origin + p);
-    }
   }
   assert.equal((await get("/absent-page-check/")).status, 404);
 } finally {

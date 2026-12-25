@@ -42,42 +42,17 @@ put(
 );
 const key = readFileSync("scripts/indexnow.key", "utf8").trim();
 if (production) put(key + ".txt", key);
+// GitHub Pages serves static files. Keep the existing public demo link working.
 put(
-  "_headers",
-  [
-    "/*",
-    "  X-Content-Type-Options: nosniff",
-    "  Referrer-Policy: strict-origin-when-cross-origin",
-    ...(production ? [] : ["  X-Robots-Tag: noindex"]),
-    "/_astro/*",
-    "  Cache-Control: public, max-age=31536000, immutable",
-  ].join("\n"),
-);
-// Only use known routes. Unknown URLs must reach Pages' real 404.
-const routes = Object.keys(pages).filter((p) => p.endsWith("/"));
-const aliases = Object.fromEntries(
-  routes.flatMap((p) => [
-    [p + "index.html", p],
-    ...(p === "/"
-      ? []
-      : [
-          [p.slice(0, -1), p],
-          [p.slice(0, -1) + ".html", p],
-        ]),
-  ]),
-);
-put(
-  "_routes.json",
-  JSON.stringify({
-    version: 1,
-    include: [...routes, ...Object.keys(aliases)],
-    exclude: [],
-  }),
-);
-put(
-  "_worker.js",
-  readFileSync("cloudflare/worker.js", "utf8") +
-    "\nexport default handler(" +
-    JSON.stringify({ origin, routes, aliases }) +
-    ");",
+  "demo.html",
+  `<!doctype html>
+<html lang="nl-NL"><head>
+<meta charset="utf-8">
+<title>Vrachtendemo bekijken | AlgoHusky</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${origin}/demo/">
+<meta http-equiv="refresh" content="0;url=/demo/">
+</head><body><main><h1>Vrachtendemo</h1>
+<p><a href="/demo/">Bekijk de demonstratie van automatisch reageren op vrachten</a>.</p>
+</main></body></html>`,
 );

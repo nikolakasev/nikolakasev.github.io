@@ -3,7 +3,7 @@ import { readFileSync, existsSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import assert from "node:assert/strict";
-import worker from "../dist/_worker.js";
+
 import { origin, audit } from "../site.config.ts";
 const file = join(mkdtempSync(join(tmpdir(), "release-")), "changes.json");
 let stale = true,
@@ -20,19 +20,11 @@ globalThis.fetch = async (url, options) => {
   const request = new Request(url);
   const { pathname: p } = new URL(request.url);
   const asset = "dist" + p + (p.endsWith("/") ? "index.html" : "");
-  return worker.fetch(
-    request,
-    {
-      ASSETS: {
-        fetch() {
-          if (!existsSync(asset)) return new Response(null, { status: 404 });
-          if (stale && p === audit.path) return new Response("Old text");
-          return new Response(readFileSync(asset));
-        },
-      },
-    },
-    {},
-  );
+  if (new URL(url).origin !== origin) return Response.redirect(origin + p, 301);
+  if (p === "/over") return Response.redirect(origin + "/over/", 301);
+  if (!existsSync(asset)) return new Response(null, { status: 404 });
+  if (stale && p === audit.path) return new Response("Old text");
+  return new Response(readFileSync(asset));
 };
 process.env.GITHUB_EVENT_NAME = "workflow_dispatch";
 process.env.GITHUB_REF = "refs/heads/master";

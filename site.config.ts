@@ -76,7 +76,7 @@ export const pages: Record<string, Page> = {
     title: "Nikola Kasev, oprichter en beoordelaar | AlgoHusky",
     description:
       "Maak kennis met Nikola Kasev uit Haarlem. Lees hoe hij samen met ondernemers hun AI-app beoordeelt en welke informatie je daarvoor nodig hebt.",
-    modified: "2026-12-24",
+    modified: "2026-12-25",
     index: true,
   },
   "/articles/": {
